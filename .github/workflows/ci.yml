@@ -34,15 +34,15 @@ jobs:
       - name: Stylelint
         run: pnpm run lint:css
 
-  prettier:
-    name: 💅 Prettier
+  oxfmt:
+    name: 💅 Oxfmt
     runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: ./.github/actions/setup
-      - name: Prettier
-        run: pnpm run prettier:check
+      - name: Oxfmt
+        run: pnpm run fmt:check
 
   vitest:
     name: 🧪 Vitest
