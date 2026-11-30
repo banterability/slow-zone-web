@@ -7,12 +7,7 @@ type Props = {
   altTextInactive?: string;
 };
 
-export function Star({
-  active,
-  onClick,
-  altTextActive = "",
-  altTextInactive = "",
-}: Props) {
+export function Star({ active, onClick, altTextActive = "", altTextInactive = "" }: Props) {
   return (
     <svg
       width="164"

@@ -1,6 +1,6 @@
-import { Lines } from "./Lines";
-
 import type { Line } from "~/types/line";
+
+import { Lines } from "./Lines";
 
 type Props = {
   lines: Line[];
@@ -9,7 +9,5 @@ type Props = {
 };
 
 export function ListFilter({ lines, visibleLines, onLineClick }: Props) {
-  return (
-    <Lines lines={lines} activeLines={visibleLines} onLineClick={onLineClick} />
-  );
+  return <Lines lines={lines} activeLines={visibleLines} onLineClick={onLineClick} />;
 }

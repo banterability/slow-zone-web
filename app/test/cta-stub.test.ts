@@ -11,9 +11,7 @@ describe("stubCTA", () => {
     const arrivals = await client.getArrivalsForStation(41020);
     expect(arrivals).toHaveLength(17);
     expect(calls).toHaveLength(1);
-    expect(calls[0]).toMatch(
-      /^https:\/\/lapi\.transitchicago\.com\/api\/1\.0\/ttarrivals\.aspx\?/,
-    );
+    expect(calls[0]).toMatch(/^https:\/\/lapi\.transitchicago\.com\/api\/1\.0\/ttarrivals\.aspx\?/);
     expect(calls[0]).toContain("mapid=41020");
   });
 });

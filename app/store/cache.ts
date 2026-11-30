@@ -12,9 +12,7 @@ class LocalStorageCache {
   }
 
   _fetch(): void {
-    this.data = JSON.parse(
-      window.localStorage.getItem(this.storageKey) || "[]",
-    );
+    this.data = JSON.parse(window.localStorage.getItem(this.storageKey) || "[]");
   }
 
   _flush(): void {

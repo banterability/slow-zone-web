@@ -1,7 +1,7 @@
 import { Fragment, useId, useState } from "react";
 import { useFetcher } from "react-router";
-
 import type { Arrival } from "slow-zone";
+
 import type { loader as followLoader } from "~/routes/follow.$runId";
 
 type Props = {
@@ -66,12 +66,8 @@ export function ArrivalListItem({ arrival }: Props) {
                     <span className="follow-list-item-minutes">
                       {stop.prediction.arrivalMinutes} min
                     </span>
-                    <span className="follow-list-item-name">
-                      {stop.station.name}
-                    </span>
-                    <span className="follow-list-item-time">
-                      {stop.prediction.arrivalString}
-                    </span>
+                    <span className="follow-list-item-name">{stop.station.name}</span>
+                    <span className="follow-list-item-time">{stop.prediction.arrivalString}</span>
                   </li>
                 );
               })}

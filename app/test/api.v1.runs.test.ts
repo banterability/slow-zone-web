@@ -10,12 +10,7 @@ import followRun from "./fixtures/cta/follow-run-222.json";
 vi.mock("@sentry/react-router", () => ({ captureException: vi.fn() }));
 
 function run(runNumber: string, headers: HeadersInit = authorized) {
-  return call(
-    loader,
-    `https://slow.zone/api/v1/runs/${runNumber}`,
-    { runNumber },
-    headers,
-  );
+  return call(loader, `https://slow.zone/api/v1/runs/${runNumber}`, { runNumber }, headers);
 }
 
 describe("GET /api/v1/runs/:runNumber", () => {

@@ -1,28 +1,28 @@
-import { execFileSync } from 'node:child_process';
-import * as fs from 'node:fs';
-import * as os from 'node:os';
-import * as path from 'node:path';
+import { execFileSync } from "node:child_process";
+import * as fs from "node:fs";
+import * as os from "node:os";
+import * as path from "node:path";
 
-import { applyGtfs, buildSummary, parseCsv, rollUpStation } from './gtfs.js';
+import { applyGtfs, buildSummary, parseCsv, rollUpStation } from "./gtfs.js";
 
 const API_TOKEN = process.env.CHICAGO_DATA_PORTAL_APP_TOKEN;
 if (!API_TOKEN) {
-  console.error('CHICAGO_DATA_PORTAL_APP_TOKEN environment variable is required');
+  console.error("CHICAGO_DATA_PORTAL_APP_TOKEN environment variable is required");
   process.exit(1);
 }
 
-const GTFS_URL = 'https://www.transitchicago.com/downloads/sch_data/google_transit.zip';
+const GTFS_URL = "https://www.transitchicago.com/downloads/sch_data/google_transit.zip";
 const SUMMARY_PATH = process.env.STATION_DATA_SUMMARY_PATH;
 
-const normalizeWhitespace = str => str.replace(/\s+/g, ' ');
+const normalizeWhitespace = (str) => str.replace(/\s+/g, " ");
 
-const buildStop = stop => {
+const buildStop = (stop) => {
   const stopData = {
     id: parseInt(stop.stop_id, 10),
     direction: stop.direction_id,
     name: normalizeWhitespace(stop.stop_name),
     accessible: stop.ada,
-    lines: []
+    lines: [],
   };
 
   if (stop.blue) stopData.lines.push("blue");
@@ -39,59 +39,59 @@ const buildStop = stop => {
   return stopData;
 };
 
-const buildStation = station => {
+const buildStation = (station) => {
   return {
     name: normalizeWhitespace(station.station_name),
     description: normalizeWhitespace(station.station_descriptive_name),
     id: parseInt(station.map_id, 10),
     location: {
       latitude: parseFloat(station.location.latitude),
-      longitude: parseFloat(station.location.longitude)
+      longitude: parseFloat(station.location.longitude),
     },
-    stops: []
+    stops: [],
   };
 };
 
 const fetchGtfsStops = async () => {
-  console.log('Fetching GTFS feed from CTA...');
+  console.log("Fetching GTFS feed from CTA...");
 
   const response = await fetch(GTFS_URL);
   if (!response.ok) {
     throw new Error(`Couldn't download the GTFS feed: HTTP status ${response.status}`);
   }
 
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cta-gtfs-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "cta-gtfs-"));
   try {
-    const zipPath = path.join(dir, 'google_transit.zip');
+    const zipPath = path.join(dir, "google_transit.zip");
     fs.writeFileSync(zipPath, new Uint8Array(await response.arrayBuffer()));
 
     let stops;
     try {
       // stops.txt is over a megabyte, past execFileSync's default maxBuffer.
-      stops = execFileSync('unzip', ['-p', zipPath, 'stops.txt'], {
-        encoding: 'utf8',
-        maxBuffer: 16 * 1024 * 1024
+      stops = execFileSync("unzip", ["-p", zipPath, "stops.txt"], {
+        encoding: "utf8",
+        maxBuffer: 16 * 1024 * 1024,
       });
     } catch (error) {
       throw new Error(`Couldn't read stops.txt from the GTFS feed: ${error.message}`, {
-        cause: error
+        cause: error,
       });
     }
 
     const rows = parseCsv(stops);
     console.log(`Read ${rows.length} rows from GTFS stops.txt`);
 
-    return { rows, lastModified: response.headers.get('last-modified') };
+    return { rows, lastModified: response.headers.get("last-modified") };
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
 };
 
 const updateStationData = async () => {
-  console.log('Fetching data from Chicago Data Portal...');
+  console.log("Fetching data from Chicago Data Portal...");
 
-  const response = await fetch('https://data.cityofchicago.org/resource/8pix-ypme.json', {
-    headers: { 'X-App-Token': API_TOKEN }
+  const response = await fetch("https://data.cityofchicago.org/resource/8pix-ypme.json", {
+    headers: { "X-App-Token": API_TOKEN },
   });
 
   if (!response.ok) {
@@ -110,20 +110,10 @@ const updateStationData = async () => {
 
     if (memo[stationId]) {
       stationData = memo[stationId];
-      console.log(
-        "--> adding stop",
-        stop.stop_name,
-        "to existing station",
-        stop.station_name
-      );
+      console.log("--> adding stop", stop.stop_name, "to existing station", stop.station_name);
     } else {
       stationData = buildStation(stop);
-      console.log(
-        "> Adding station",
-        stop.station_name,
-        "and stop",
-        stop.stop_name
-      );
+      console.log("> Adding station", stop.station_name, "and stop", stop.stop_name);
     }
 
     stationData.stops.push(stopData);
@@ -131,7 +121,7 @@ const updateStationData = async () => {
     return memo;
   }, {});
 
-  const summarize = Object.keys(byStation).map(stationId => rollUpStation(byStation[stationId]));
+  const summarize = Object.keys(byStation).map((stationId) => rollUpStation(byStation[stationId]));
 
   const gtfs = await fetchGtfsStops();
   const { stations, changes } = applyGtfs(summarize, gtfs.rows);
@@ -140,8 +130,8 @@ const updateStationData = async () => {
   fs.writeFileSync(
     `app/data/stations.json`,
     JSON.stringify({
-      stations
-    })
+      stations,
+    }),
   );
 
   if (SUMMARY_PATH) {
@@ -155,6 +145,6 @@ const updateStationData = async () => {
 try {
   await updateStationData();
 } catch (error) {
-  console.error('Failed to update station data:', error);
+  console.error("Failed to update station data:", error);
   process.exit(1);
 }

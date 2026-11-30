@@ -1,5 +1,5 @@
-import * as Sentry from "@sentry/react-router";
 import { nodeProfilingIntegration } from "@sentry/profiling-node";
+import * as Sentry from "@sentry/react-router";
 
 Sentry.init({
   dsn: "https://aabb17fa9d9d4ac4aa1193839af9fe74@o33492.ingest.us.sentry.io/4504314010730496",
@@ -15,10 +15,7 @@ Sentry.init({
     // Filter out 404s from error reporting
     if (event.exception) {
       const error = event.exception.values?.[0];
-      if (
-        error?.type === "NotFoundException" ||
-        error?.value?.includes("404")
-      ) {
+      if (error?.type === "NotFoundException" || error?.value?.includes("404")) {
         return null;
       }
     }

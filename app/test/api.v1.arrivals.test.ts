@@ -89,14 +89,11 @@ describe("GET /api/v1/stations/:stationId/arrivals", () => {
     ["a network failure", { networkError: new Error("ECONNRESET") }],
     ["a non-JSON body", { rawBody: "<html>maintenance</html>" }],
     ["an HTTP 503", { statusCode: 503, body: {} }],
-  ])(
-    "maps %s to 502 upstream_unavailable and reports it",
-    async (_label, reply) => {
-      stubCTA(reply);
-      const response = await arrivals("41020");
-      expect(response.status).toBe(502);
-      expect((await response.json()).error.code).toBe("upstream_unavailable");
-      expect(captureException).toHaveBeenCalledTimes(1);
-    },
-  );
+  ])("maps %s to 502 upstream_unavailable and reports it", async (_label, reply) => {
+    stubCTA(reply);
+    const response = await arrivals("41020");
+    expect(response.status).toBe(502);
+    expect((await response.json()).error.code).toBe("upstream_unavailable");
+    expect(captureException).toHaveBeenCalledTimes(1);
+  });
 });

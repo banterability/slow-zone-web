@@ -1,9 +1,9 @@
 allowBuilds:
-  '@sentry-internal/node-cpu-profiler': true
-  '@sentry/cli': true
-  '@sentry/node-cpu-profiler': true
+  "@sentry-internal/node-cpu-profiler": true
+  "@sentry/cli": true
+  "@sentry/node-cpu-profiler": true
   esbuild: true
 
 minimumReleaseAge: 2880
 minimumReleaseAgeExclude:
-- slow-zone
+  - slow-zone

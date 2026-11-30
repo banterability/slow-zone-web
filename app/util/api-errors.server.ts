@@ -15,10 +15,7 @@ export function apiError(
  * bracketed prefix; anything else is a transport or parsing failure. Server-side
  * failures are reported to Sentry; not-found cases aren't, they're just noise.
  */
-export function ctaErrorResponse(
-  error: unknown,
-  extra: Record<string, unknown>,
-): Response {
+export function ctaErrorResponse(error: unknown, extra: Record<string, unknown>): Response {
   const message = error instanceof Error ? error.message : String(error);
   const code = /^\[(\d+)\]/.exec(message)?.[1];
   switch (code) {
@@ -35,10 +32,6 @@ export function ctaErrorResponse(
       );
     default:
       captureException(error, { extra });
-      return apiError(
-        502,
-        "upstream_error",
-        "The CTA Train Tracker API returned an error",
-      );
+      return apiError(502, "upstream_error", "The CTA Train Tracker API returned an error");
   }
 }

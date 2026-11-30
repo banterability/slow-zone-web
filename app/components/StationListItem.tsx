@@ -1,8 +1,8 @@
 import { Link } from "react-router";
 
-import { Lines } from "./Lines";
-
 import type { Line } from "~/types/line";
+
+import { Lines } from "./Lines";
 
 type Props = {
   id: number;
@@ -21,17 +21,11 @@ function formatDistance({ feet, miles }: { feet: number; miles: number }) {
 export function StationListItem({ id, name, lines, distance }: Props) {
   return (
     <li>
-      <Link
-        className="station-list-item"
-        to={`/stations/${id}`}
-        prefetch="intent"
-      >
+      <Link className="station-list-item" to={`/stations/${id}`} prefetch="intent">
         <div>
           <p className="station-list-item-name">{name}</p>
           {distance ? (
-            <p className="station-list-item-distance">
-              {formatDistance(distance)}
-            </p>
+            <p className="station-list-item-distance">{formatDistance(distance)}</p>
           ) : null}
         </div>
         <Lines lines={lines} />

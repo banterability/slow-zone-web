@@ -9,11 +9,7 @@ export async function loader({ request, params }: Route.LoaderArgs) {
 
   const { runNumber } = params;
   if (!/^\d+$/.test(runNumber) || parseInt(runNumber, 10) === 0) {
-    return apiError(
-      400,
-      "invalid_run",
-      "Run number must be a positive integer",
-    );
+    return apiError(400, "invalid_run", "Run number must be a positive integer");
   }
 
   try {
