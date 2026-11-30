@@ -7,7 +7,7 @@
     "build": "react-router build",
     "dev": "NODE_OPTIONS='--import ./instrument.server.mjs' react-router dev",
     "lint:css": "stylelint \"**/*.css\"",
-    "lint:js": "oxlint",
+    "lint:js": "oxlint --deny-warnings",
     "prettier": "prettier --write .github/ app/ *.md package.json",
     "prettier:check": "prettier --check .github/ app/ *.md package.json",
     "test": "vitest run",

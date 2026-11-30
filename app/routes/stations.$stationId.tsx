@@ -66,7 +66,7 @@ export default function StationId({ loaderData }: Route.ComponentProps) {
   useEffect(() => {
     pushRecentStation(id, { lines, title: name, id });
     // Client-side hydration from localStorage — see useSyncExternalStore for a proper fix.
-    // eslint-disable-next-line @eslint-react/set-state-in-effect
+    // oxlint-disable-next-line react/set-state-in-effect
     setFavorite(isFavorite(id));
   }, [id, lines, name]);
 

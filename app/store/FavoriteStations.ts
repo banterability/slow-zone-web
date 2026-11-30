@@ -6,7 +6,7 @@ const cache = new LocalStorageCache("slow-zone:cache:favorite-stations");
 
 export const getFavoriteStations = (): CachedStation[] =>
   cache.get().map((item) => {
-    const { key, ...values } = item;
+    const { key: _key, ...values } = item;
     return values;
   });
 
