@@ -1,6 +1,9 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["eslint", "typescript", "unicorn", "oxc", "react"],
+  "options": {
+    "typeAware": true
+  },
   "rules": {
     "no-fallthrough": "error",
     "react/no-unstable-nested-components": "error",
