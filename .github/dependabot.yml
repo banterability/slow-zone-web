@@ -9,9 +9,6 @@ updates:
     commit-message:
       prefix: "🤖 "
     groups:
-      eslint:
-        patterns:
-          - "eslint*"
       react:
         patterns:
           - "react*"
