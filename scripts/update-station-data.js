@@ -34,7 +34,7 @@ const buildStop = (stop) => {
   if (stop.pnk) stopData.lines.push("pink");
   if (stop.o) stopData.lines.push("orange");
 
-  stopData.lines = stopData.lines.sort();
+  stopData.lines = stopData.lines.sort((a, b) => a.localeCompare(b));
 
   return stopData;
 };

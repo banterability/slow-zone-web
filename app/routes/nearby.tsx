@@ -44,7 +44,7 @@ export default function Nearby() {
     const qs = new URLSearchParams();
     qs.set("lat", lat.toString());
     qs.set("lng", lng.toString());
-    stationFetcher.load(`/nearby/stations?${qs.toString()}`);
+    void stationFetcher.load(`/nearby/stations?${qs.toString()}`);
   };
 
   function locationSuccess(position: GeolocationPosition) {
