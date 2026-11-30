@@ -25,30 +25,18 @@ describe("GET /api/v1/stations", () => {
     const response = await call(loader, url, {}, { "If-None-Match": etag });
     expect(response.status).toBe(304);
     expect(response.headers.get("ETag")).toBe(etag);
-    expect(response.headers.get("Cache-Control")).toBe(
-      first.headers.get("Cache-Control"),
-    );
+    expect(response.headers.get("Cache-Control")).toBe(first.headers.get("Cache-Control"));
     expect(await response.text()).toBe("");
   });
 
   it("matches an ETag anywhere in a list", async () => {
     const etag = (await call(loader, url, {})).headers.get("ETag")!;
-    const response = await call(
-      loader,
-      url,
-      {},
-      { "If-None-Match": `"stale", ${etag}` },
-    );
+    const response = await call(loader, url, {}, { "If-None-Match": `"stale", ${etag}` });
     expect(response.status).toBe(304);
   });
 
   it("serves a full response for a stale ETag", async () => {
-    const response = await call(
-      loader,
-      url,
-      {},
-      { "If-None-Match": '"0000000000000000"' },
-    );
+    const response = await call(loader, url, {}, { "If-None-Match": '"0000000000000000"' });
     expect(response.status).toBe(200);
   });
 });

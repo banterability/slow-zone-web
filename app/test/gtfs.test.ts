@@ -1,13 +1,8 @@
 import { describe, expect, it } from "vitest";
 
-import {
-  applyGtfs,
-  buildSummary,
-  parseCsv,
-  splitCsvLine,
-} from "../../scripts/gtfs.js";
-
 import type { Station } from "~/types/station";
+
+import { applyGtfs, buildSummary, parseCsv, splitCsvLine } from "../../scripts/gtfs.js";
 
 type Row = Record<string, string>;
 type FixtureStop = {
@@ -63,9 +58,7 @@ const filler = (count: number) => {
   const indexes = Array.from({ length: count }, (_, index) => index);
   return {
     stations: indexes.map((index) =>
-      station(49000 + index, `Filler ${index}`, [
-        { id: 39000 + index, accessible: true },
-      ]),
+      station(49000 + index, `Filler ${index}`, [{ id: 39000 + index, accessible: true }]),
     ),
     rows: indexes.flatMap((index) => [
       gtfsStation(49000 + index),
@@ -82,8 +75,7 @@ const apply = (stations: ReturnType<typeof station>[], rows: Row[]) =>
     changes: unknown;
   };
 
-const find = (stations: Station[], id: number) =>
-  stations.find((candidate) => candidate.id === id);
+const find = (stations: Station[], id: number) => stations.find((candidate) => candidate.id === id);
 
 describe("splitCsvLine", () => {
   it("splits on commas outside quotes", () => {
@@ -162,11 +154,7 @@ describe("applyGtfs", () => {
 
     const { stations } = apply(
       [racine],
-      [
-        gtfsStation(40470),
-        gtfsPlatform(30092, 40470, "1"),
-        gtfsPlatform(30093, 40470, "1"),
-      ],
+      [gtfsStation(40470), gtfsPlatform(30092, 40470, "1"), gtfsPlatform(30093, 40470, "1")],
     );
 
     expect(stations).toEqual([...FILLER.stations, racine]);
@@ -182,16 +170,10 @@ describe("applyGtfs", () => {
 
     const { stations } = apply(
       [sheridan],
-      [
-        gtfsStation(40080),
-        gtfsPlatform(30016, 40080, "2"),
-        gtfsPlatform(30017, 40080, "2"),
-      ],
+      [gtfsStation(40080), gtfsPlatform(30016, 40080, "2"), gtfsPlatform(30017, 40080, "2")],
     );
 
-    expect(find(stations, 40080)?.stops.map((stop) => stop.id)).toEqual([
-      30016, 30017,
-    ]);
+    expect(find(stations, 40080)?.stops.map((stop) => stop.id)).toEqual([30016, 30017]);
   });
 
   it("recomputes a station's lines after dropping a platform", () => {
@@ -200,10 +182,7 @@ describe("applyGtfs", () => {
       { id: 30174, accessible: true, lines: ["purple", "yellow"] },
     ]);
 
-    const { stations } = apply(
-      [mixed],
-      [gtfsStation(40900), gtfsPlatform(30173, 40900, "1")],
-    );
+    const { stations } = apply([mixed], [gtfsStation(40900), gtfsPlatform(30173, 40900, "1")]);
 
     expect(find(stations, 40900)?.lines).toEqual(["red"]);
   });
@@ -221,12 +200,8 @@ describe("applyGtfs", () => {
   });
 
   it("takes a platform's accessibility from GTFS in both directions", () => {
-    const racine = station(40470, "Racine (Blue Line)", [
-      { id: 30092, accessible: false },
-    ]);
-    const elsewhere = station(40999, "Elsewhere", [
-      { id: 30999, accessible: true },
-    ]);
+    const racine = station(40470, "Racine (Blue Line)", [{ id: 30092, accessible: false }]);
+    const elsewhere = station(40999, "Elsewhere", [{ id: 30999, accessible: true }]);
 
     const { stations } = apply(
       [racine, elsewhere],
@@ -250,16 +225,10 @@ describe("applyGtfs", () => {
 
     const { stations } = apply(
       [unknown],
-      [
-        gtfsStation(40998),
-        gtfsPlatform(30997, 40998, "0"),
-        gtfsPlatform(30998, 40998, ""),
-      ],
+      [gtfsStation(40998), gtfsPlatform(30997, 40998, "0"), gtfsPlatform(30998, 40998, "")],
     );
 
-    expect(find(stations, 40998)?.stops.map((stop) => stop.accessible)).toEqual(
-      [false, true],
-    );
+    expect(find(stations, 40998)?.stops.map((stop) => stop.accessible)).toEqual([false, true]);
   });
 
   it("rolls a station's accessibility up from its platforms", () => {

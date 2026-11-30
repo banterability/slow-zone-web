@@ -20,9 +20,7 @@ async function rejection(fn: () => void): Promise<Response> {
 
 describe("requireAppSecret", () => {
   it("accepts the configured secret", () => {
-    expect(() =>
-      requireAppSecret(request("Bearer test-app-secret")),
-    ).not.toThrow();
+    expect(() => requireAppSecret(request("Bearer test-app-secret"))).not.toThrow();
   });
 
   it.each([
@@ -32,9 +30,7 @@ describe("requireAppSecret", () => {
     ["wrong scheme", "Basic test-app-secret"],
     ["empty bearer", "Bearer "],
   ])("rejects %s with a 401", async (_label, authorization) => {
-    const response = await rejection(() =>
-      requireAppSecret(request(authorization)),
-    );
+    const response = await rejection(() => requireAppSecret(request(authorization)));
     expect(response.status).toBe(401);
     expect(response.headers.get("WWW-Authenticate")).toBe("Bearer");
     expect(await response.json()).toEqual({

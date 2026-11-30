@@ -28,7 +28,5 @@ export function ErrorBoundary() {
   if (!(isRouteErrorResponse(error) && error.status === 404)) {
     captureException(error);
   }
-  return (
-    <div className="error-container">Couldn&apos;t load this station.</div>
-  );
+  return <div className="error-container">Couldn&apos;t load this station.</div>;
 }

@@ -1,6 +1,6 @@
-import LocalStorageCache from "./cache";
-
 import type { CachedStation } from "~/types/cache";
+
+import LocalStorageCache from "./cache";
 
 const cache = new LocalStorageCache("slow-zone:cache:favorite-stations");
 
@@ -13,10 +13,7 @@ export const getFavoriteStations = (): CachedStation[] =>
 export const isFavorite = (stationId: number) =>
   Boolean(cache.get().find(({ key }) => key === stationId));
 
-export const addFavoriteStation = (
-  stationId: number,
-  station: CachedStation,
-) => {
+export const addFavoriteStation = (stationId: number, station: CachedStation) => {
   cache.push(stationId, station);
 };
 

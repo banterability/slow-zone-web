@@ -1,5 +1,6 @@
 import { captureException } from "@sentry/react-router";
 import { useEffect, useState } from "react";
+import type { Arrival } from "slow-zone";
 import invariant from "tiny-invariant";
 
 import { ArrivalList } from "~/components/ArrivalList";
@@ -7,23 +8,16 @@ import { Star } from "~/components/icons/Star";
 import { Lines } from "~/components/Lines";
 import { StaticMap } from "~/components/StaticMap";
 import { ORDERED_STATIONS } from "~/data/stations";
-import {
-  addFavoriteStation,
-  isFavorite,
-  removeFavoriteStation,
-} from "~/store/FavoriteStations";
+import { addFavoriteStation, isFavorite, removeFavoriteStation } from "~/store/FavoriteStations";
 import { pushRecentStation } from "~/store/RecentStations";
 import { client } from "~/util/slow-zone.server";
 
 import type { Route } from "./+types/stations.$stationId";
-import type { Arrival } from "slow-zone";
 
 export async function loader({ params }: Route.LoaderArgs) {
   const { stationId } = params;
   invariant(stationId, "stationId is required");
-  const station = ORDERED_STATIONS.find(
-    (station) => station.id === parseInt(stationId, 10),
-  );
+  const station = ORDERED_STATIONS.find((station) => station.id === parseInt(stationId, 10));
   if (!station) {
     throw new Response("Not Found", {
       status: 404,

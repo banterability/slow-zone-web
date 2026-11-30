@@ -5,10 +5,10 @@ import { data } from "react-router";
 import { ListFilter } from "~/components/ListFilter";
 import { StationListItem } from "~/components/StationListItem";
 import { ORDERED_STATIONS } from "~/data/stations";
-
-import type { Route } from "./+types/stations._index";
 import type { Line } from "~/types/line";
 import type { Station } from "~/types/station";
+
+import type { Route } from "./+types/stations._index";
 
 export function loader() {
   return data(
@@ -33,16 +33,7 @@ export function headers({ loaderHeaders }: Route.HeadersArgs) {
 
 export default function StationList({ loaderData }: Route.ComponentProps) {
   const { stations } = loaderData;
-  const allLines: Line[] = [
-    "blue",
-    "brown",
-    "green",
-    "orange",
-    "pink",
-    "purple",
-    "red",
-    "yellow",
-  ];
+  const allLines: Line[] = ["blue", "brown", "green", "orange", "pink", "purple", "red", "yellow"];
   const [visibleLines, setVisibleLines] = useState(allLines);
 
   const filteredStations = stations.filter((station: Station) => {
@@ -73,10 +64,7 @@ export default function StationList({ loaderData }: Route.ComponentProps) {
           visibleLines={visibleLines}
           onLineClick={(line) => toggleLine(line)}
         />
-        <button
-          disabled={visibleLines.length === 8}
-          onClick={() => setVisibleLines(allLines)}
-        >
+        <button disabled={visibleLines.length === 8} onClick={() => setVisibleLines(allLines)}>
           Show All
         </button>
       </div>

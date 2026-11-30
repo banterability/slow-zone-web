@@ -1,6 +1,6 @@
-import LocalStorageCache from "./cache";
-
 import type { CachedStation } from "~/types/cache";
+
+import LocalStorageCache from "./cache";
 
 const cache = new LocalStorageCache("slow-zone:cache:recent-stations");
 
@@ -14,9 +14,6 @@ export const getRecentStations = (): CachedStation[] =>
       return values;
     });
 
-export const pushRecentStation = (
-  stationId: number,
-  station: CachedStation,
-) => {
+export const pushRecentStation = (stationId: number, station: CachedStation) => {
   cache.push(stationId, station);
 };

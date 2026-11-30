@@ -58,9 +58,7 @@ export const loader = async ({ params }: Route.LoaderArgs) => {
     zoom: 16,
   });
 
-  const res = await fetch(
-    `https://maps.googleapis.com/maps/api/staticmap?${query}`,
-  );
+  const res = await fetch(`https://maps.googleapis.com/maps/api/staticmap?${query}`);
 
   return new Response(res.body, {
     status: 200,

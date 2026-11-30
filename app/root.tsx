@@ -8,12 +8,11 @@ import {
   ScrollRestoration,
 } from "react-router";
 
-import styles from "~/styles/global.css?url";
-
+import type { Route } from "./+types/root";
 import Footer from "./components/Footer";
 import Header from "./components/Header";
 
-import type { Route } from "./+types/root";
+import styles from "~/styles/global.css?url";
 
 export function links() {
   return [

@@ -2,10 +2,11 @@ import { useEffect, useState } from "react";
 import { useFetcher } from "react-router";
 
 import { StationListItem } from "~/components/StationListItem";
-import nearbyStyles from "~/styles/nearby.css?url";
-import stationStyles from "~/styles/stations.css?url";
 
 import type { loader as nearbyStationsLoader } from "./nearby.stations";
+
+import nearbyStyles from "~/styles/nearby.css?url";
+import stationStyles from "~/styles/stations.css?url";
 
 function LoadingState() {
   return (
@@ -19,9 +20,7 @@ function ErrorState() {
   return (
     <div className="page-main">
       <p>Unable to get your location.</p>
-      <p>
-        Make sure you have allowed access to your location data in your browser.
-      </p>
+      <p>Make sure you have allowed access to your location data in your browser.</p>
     </div>
   );
 }
@@ -81,10 +80,7 @@ export default function Nearby() {
         <div className="nearby-header">
           <h3>Nearby Stations</h3>
           <div className="nearby-button">
-            <button
-              onClick={getLocation}
-              disabled={stationFetcher.state !== "idle"}
-            >
+            <button onClick={getLocation} disabled={stationFetcher.state !== "idle"}>
               Update Location
             </button>
           </div>
@@ -97,13 +93,7 @@ export default function Nearby() {
             {stationFetcher.data?.stations.map((station) => {
               const { id, name, lines, distance } = station;
               return (
-                <StationListItem
-                  key={id}
-                  id={id}
-                  name={name}
-                  lines={lines}
-                  distance={distance}
-                />
+                <StationListItem key={id} id={id} name={name} lines={lines} distance={distance} />
               );
             })}
           </ul>
