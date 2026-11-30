@@ -41,7 +41,9 @@ export const parseCsv = (text) => {
 export const rollUpStation = (station) => ({
   ...station,
   stops: [...station.stops].sort((a, b) => (a.id > b.id ? 1 : -1)),
-  lines: [...new Set(station.stops.flatMap((stop) => stop.lines))].sort(),
+  lines: [...new Set(station.stops.flatMap((stop) => stop.lines))].sort((a, b) =>
+    a.localeCompare(b),
+  ),
   accessible: station.stops.every((stop) => stop.accessible),
 });
 

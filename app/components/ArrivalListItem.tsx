@@ -26,7 +26,7 @@ export function ArrivalListItem({ arrival }: Props) {
     const next = !expanded;
     setExpanded(next);
     if (next) {
-      fetcher.load(`/follow/${route.run}`);
+      void fetcher.load(`/follow/${route.run}`);
     }
   }
 
