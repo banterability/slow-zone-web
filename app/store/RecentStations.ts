@@ -10,7 +10,7 @@ export const getRecentStations = (): CachedStation[] =>
     .slice()
     .reverse()
     .map((item) => {
-      const { key, ...values } = item;
+      const { key: _key, ...values } = item;
       return values;
     });
 

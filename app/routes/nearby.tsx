@@ -72,7 +72,7 @@ export default function Nearby() {
     }
     getLocation();
     // Mount-only: getLocation has a new identity each render.
-    // eslint-disable-next-line @eslint-react/exhaustive-deps
+    // oxlint-disable-next-line react/exhaustive-deps
   }, []);
 
   return (
