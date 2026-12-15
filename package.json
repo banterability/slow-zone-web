@@ -18,7 +18,7 @@
     "@react-router/fs-routes": "8.5.4",
     "@react-router/node": "8.5.4",
     "@sentry/profiling-node": "11.27.0",
-    "@sentry/react-router": "11.26.0",
+    "@sentry/react-router": "11.27.0",
     "clsx": "2.1.1",
     "geolib": "4.0.2",
     "isbot": "5.2.5",
