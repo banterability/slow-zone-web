@@ -9,15 +9,17 @@ export default defineConfig((config) => ({
 
   plugins: [
     reactRouter(),
-    sentryReactRouter(
-      {
-        org: "banterability",
-        project: "slow-zone",
-        authToken: process.env.SENTRY_AUTH_TOKEN,
-        release: { name: process.env.VERCEL_GIT_COMMIT_SHA },
-      },
-      config,
-    ),
+    // React Router also resolves Vite's production build config during typegen.
+    process.argv[2] !== "typegen" &&
+      sentryReactRouter(
+        {
+          org: "banterability",
+          project: "slow-zone",
+          authToken: process.env.SENTRY_AUTH_TOKEN,
+          release: { name: process.env.VERCEL_GIT_COMMIT_SHA },
+        },
+        config,
+      ),
   ],
 
   optimizeDeps: {
